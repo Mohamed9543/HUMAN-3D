@@ -1,0 +1,81 @@
+// Guided tours. Each stop shows the structure's own entry. `lead` only carries the thread from one stop to the next,
+// so the facts stay written and cited once, in content.js.
+export const TOURS = [
+  {
+    id: 'cardiovascular', system: 'cardiovascular', title: 'Follow the blood', goal: 'Explore the cardiovascular system',
+    intro: 'From the veins that return blood, through the heart, and out to the leg.',
+    stops: [
+      { key: 'superior vena cava', lead: 'Start where blood comes back. This vein returns it from the body above the diaphragm.' },
+      { key: 'inferior vena cava', lead: 'Blood from below the diaphragm arrives through a second vein.' },
+      { key: 'heart', lead: 'Both veins empty into the right atrium. The heart sends that blood to the lungs, then pumps it out to the rest of the body.' },
+      { key: 'aorta', lead: 'Oxygen-rich blood leaves the left ventricle here.' },
+      { key: 'common carotid artery', lead: 'Some of it climbs to the head and neck.' },
+      { key: 'subclavian artery', lead: 'Some of it turns toward the arm.' },
+      { key: 'renal artery', lead: 'Lower down, a branch on each side supplies a kidney.' },
+      { key: 'femoral artery', lead: 'The supply to the lower limb runs down the front and inner side of the thigh.' },
+      { key: 'great saphenous vein', lead: 'Veins bring the blood back. This one runs just under the skin.' },
+    ],
+  },
+  {
+    id: 'respiratory', system: 'respiratory', title: 'One breath in', goal: 'Discover the respiratory system',
+    intro: 'The path of air from the throat to the lungs, and the muscle that draws it in.',
+    stops: [
+      { key: 'epiglottis', lead: 'Air and food share the throat. This flap covers the airway when you swallow.' },
+      { key: 'larynx', lead: 'Air passes the vocal folds on its way down.' },
+      { key: 'trachea', lead: 'Below the larynx, a single tube carries the air into the chest.' },
+      { key: 'bronchial-tree', lead: 'The trachea divides, and its branches spread the air through the lungs.' },
+      { key: 'right-lung', lead: 'Here oxygen enters the blood, and carbon dioxide leaves it.' },
+      { key: 'left-lung', lead: 'The left lung does the same work, and leaves room for the heart.' },
+      { key: 'diaphragm', lead: 'A muscle drives all of this. When it contracts, air is drawn in.' },
+    ],
+  },
+  {
+    id: 'digestive', system: 'digestive', title: 'The path of a meal', goal: 'Understand the digestive system',
+    intro: 'Follow food from the first bite to the large intestine, with the organs that help along the way.',
+    stops: [
+      { key: 'teeth', lead: 'The meal starts here, broken into pieces small enough to swallow.' },
+      { key: 'tongue', lead: 'The tongue moves the food while you chew and swallow.' },
+      { key: 'esophagus', lead: 'Waves of contraction carry it down, behind the trachea.' },
+      { key: 'stomach', lead: 'The stomach stores the meal and mixes it with gastric juice.' },
+      { key: 'duodenum', lead: 'The mixture leaves the stomach here, and meets bile and pancreatic juice.' },
+      { key: 'liver', lead: 'The bile is made in the liver.' },
+      { key: 'gallbladder', lead: 'It is stored and concentrated here until it is released.' },
+      { key: 'pancreas', lead: 'The pancreas adds digestive enzymes.' },
+      { key: 'small-intestine', lead: 'Back on the main path, most of the nutrients are absorbed here.' },
+      { key: 'large-intestine', lead: 'What remains gives up water and salts before it leaves the body.' },
+    ],
+  },
+  {
+    id: 'skeletal', system: 'skeletal', title: 'Head to heel', goal: 'Explore the skeletal system',
+    intro: 'Down the framework of the body, from the skull to the bone of the heel.',
+    stops: [
+      { key: 'skull', lead: 'Begin at the top, with the case that protects the brain.' },
+      { key: 'atlas', lead: 'The skull rests on this one vertebra.' },
+      { key: 'vertebral-column', lead: 'Below it, the column carries the trunk and protects the spinal cord.' },
+      { key: 'thoracic-cage', lead: 'The ribs and sternum close around the heart and lungs.' },
+      { key: 'clavicle', lead: 'This bone links the arm to the rest of the skeleton.' },
+      { key: 'humerus', lead: 'From the shoulder, one bone reaches the elbow.' },
+      { key: 'hip bone', lead: 'Back at the trunk, weight passes through the pelvis to the legs.' },
+      { key: 'femur', lead: 'The thigh bone takes that weight to the knee.' },
+      { key: 'patella', lead: 'In front of the knee, a small bone gives the thigh muscle more leverage.' },
+      { key: 'tibia', lead: 'The tibia carries the weight on to the foot.' },
+      { key: 'calcaneus', lead: 'The heel meets the ground.' },
+    ],
+  },
+  {
+    id: 'nervous', system: 'nervous', title: 'From sight to movement', goal: 'Discover the human nervous system',
+    intro: 'Follow a signal from the eye, through the brain, to the start of a movement.',
+    stops: [
+      { key: 'eye', lead: 'Start with light. The eye turns it into nerve signals.' },
+      { key: 'optic nerve', lead: 'The signals leave through the back of the eyeball.' },
+      { key: 'thalamus', lead: 'Most sensory information is relayed here on its way to the cortex.' },
+      { key: 'occipital lobe', lead: 'At the back of the cerebrum, the signals are processed as vision.' },
+      { key: 'corpus callosum', lead: 'This bridge carries signals between the two hemispheres.' },
+      { key: 'precentral gyrus', lead: 'To act, the brain sends movement commands from here.' },
+      { key: 'cerebellum', lead: 'The cerebellum compares the movement you intended with the one you are making.' },
+      { key: 'medulla oblongata', lead: 'Pathways to and from the spinal cord pass through the medulla.' },
+    ],
+  },
+];
+
+export const tourById = Object.fromEntries(TOURS.map((t) => [t.id, t]));

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/wght-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Design tokens. One dark theme: the product is used beside a lit 3D scene, usually in a dim room. */
+:root {
+  color-scheme: dark;
+  --background: #080d17;
+  --surface: #101827;
+  --panel: #141f30;
+  --raised: #1b293d;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --primary: #38bdf8;
+  --primary-foreground: #04121d;
+  --indigo: #818cf8;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --destructive: #f87171;
+  --border: #223149;
+  --input: #2c3e59;
+  --ring: #38bdf8;
+  --radius: 0.5rem;
+
+  --card: var(--panel);
+  --card-foreground: var(--foreground);
+  --popover: var(--raised);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--raised);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
+  --accent: #21324a;
+  --accent-foreground: var(--foreground);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-indigo: var(--indigo);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border; scrollbar-width: thin; }
+  html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--input) transparent; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role="button"], summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: color-mix(in srgb, var(--primary) 35%, transparent); }
+}
+
+/* The stage behind the body: a pool of light at chest height that falls off to the page colour. */
+.stage {
+  background:
+    radial-gradient(60% 55% at 50% 42%, #1a2a42 0%, #101a2b 45%, transparent 100%),
+    var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

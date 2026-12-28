@@ -1,0 +1,35 @@
+{
+  "name": "human-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HUMAN 3D, an interactive anatomy platform",
+  "engines": {
+    "node": "24.x"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n app,api -c cyan,green \"npm run dev -w client\" \"npm run dev -w server\"",
+    "build": "npm run build -w client",
+    "preview": "npm run preview -w client",
+    "test": "npm run test --workspaces",
+    "test:e2e": "npm run test:e2e -w client",
+    "assets:fetch": "node tools/fetch-bodyparts3d.mjs",
+    "assets:build": "node tools/build-anatomy.mjs",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "admin": "npm run admin -w server --",
+    "check:deploy": "node tools/check-deploy.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "concurrently": "^10.1.0",
+    "meshoptimizer": "^1.3.0",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}

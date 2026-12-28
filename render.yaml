@@ -1,0 +1,26 @@
+# Render Blueprint: one web service that serves the app and the API. The database is MongoDB Atlas.
+# How to use it: docs/DEPLOYMENT.md. Reference: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: human3d
+    runtime: node
+    # free sleeps after 15 quiet minutes and cannot reach mail servers on ports 465 and 587. 0.5c-512mb is the smallest that stays awake.
+    plan: free
+    # Cannot be changed later. Choose the same area for the database.
+    region: frankfurt
+    # The build tools are development dependencies, which npm leaves out in production unless asked.
+    buildCommand: npm ci --include=dev && npm run build
+    # Also adds or updates the anatomy content of the database when this version has other content.
+    startCommand: node server/src/index.js
+    # A page, not /api/health: the anatomy works without the database, so a short database outage must not restart the site.
+    healthCheckPath: /
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # How many proxies stand between a visitor and the server. Check it after the first deploy: npm run check:deploy -- https://…
+      - key: TRUST_PROXY
+        value: "3"
+      # Asked for when the Blueprint is created. Never write the values here.
+      - key: MONGODB_URL
+        sync: false

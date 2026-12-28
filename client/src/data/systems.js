@@ -1,0 +1,105 @@
+// The twelve systems. `missing` states plainly what the current 3D dataset does not contain.
+export const SYSTEMS = [
+  {
+    id: 'skeletal', name: 'Skeletal system', short: 'Skeletal', color: '#E5D9BE',
+    summary: 'Bones, cartilages and ligaments that give the body its framework.',
+    overview: 'The adult skeleton usually has 206 named bones. It supports the body, protects the brain, spinal cord and thoracic organs, and gives muscles the levers they need to produce movement. Bone also stores calcium and phosphate, and red bone marrow makes blood cells.',
+    relations: 'Muscles pull on bone through tendons. Red marrow supplies cells to the blood and the immune system.',
+    key: ['skull', 'vertebral-column', 'thoracic-cage', 'femur', 'humerus', 'hip bone'], refs: ['skeletal', 'skull', 'spine'],
+  },
+  {
+    id: 'muscular', name: 'Muscular system', short: 'Muscular', color: '#C4574D',
+    summary: 'Skeletal muscles that move the body and hold its posture.',
+    overview: 'Skeletal muscles attach to bone, mostly through tendons, and shorten to move joints. They also hold posture, support soft tissue and release heat. Most work in pairs or groups, where one muscle opposes or steadies the action of another.',
+    relations: 'Motor neurons trigger every voluntary contraction. The cardiovascular and respiratory systems supply the oxygen that working muscle uses.',
+    missing: 'The dataset leaves out several large superficial muscles, including the rectus abdominis, latissimus dorsi and most muscles of the face.',
+    key: ['deltoid', 'biceps-brachii', 'pectoralis-major', 'gluteus maximus', 'rectus femoris', 'diaphragm'], refs: ['axialMuscle', 'armMuscle', 'legMuscle'],
+  },
+  {
+    id: 'nervous', name: 'Nervous system', short: 'Nervous', color: '#E8C765',
+    summary: 'The brain, spinal cord, nerves and sense organs.',
+    overview: 'The central nervous system is the brain and spinal cord. The peripheral nervous system is the nerves that connect them to the rest of the body. Together they sense, integrate and respond, using electrical and chemical signals.',
+    relations: 'The hypothalamus links the nervous system to the endocrine system through the pituitary gland.',
+    missing: 'The dataset models the brain, the eyes and the nerves of the orbit. The spinal cord and the nerves of the trunk and limbs are not modeled.',
+    key: ['brain', 'cerebellum', 'pons', 'medulla oblongata', 'hypothalamus', 'eye'], refs: ['cns', 'senses'],
+  },
+  {
+    id: 'cardiovascular', name: 'Cardiovascular system', short: 'Cardiovascular', color: '#D8434A',
+    summary: 'The heart and the vessels that carry blood.',
+    overview: 'The heart drives blood around two circuits. The pulmonary circuit takes it to the lungs to exchange gases, and the systemic circuit takes it to the rest of the body. Arteries carry blood away from the heart, and veins return it.',
+    relations: 'It carries oxygen from the lungs, nutrients from the digestive tract and hormones from endocrine glands.',
+    key: ['heart', 'aorta', 'superior vena cava', 'inferior vena cava', 'common carotid artery', 'femoral artery'], refs: ['heart', 'vessels'],
+  },
+  {
+    id: 'respiratory', name: 'Respiratory system', short: 'Respiratory', color: '#E39A98',
+    summary: 'The airway and lungs, where gases are exchanged.',
+    overview: 'Air passes through the nose, pharynx, larynx, trachea and a branching tree of bronchi to reach the alveoli of the lungs. There, oxygen diffuses into the blood and carbon dioxide diffuses out.',
+    relations: 'The diaphragm and the intercostal muscles drive breathing. The pulmonary vessels carry blood to and from the lungs.',
+    missing: 'The lung lobes come from a second reference body and were scaled to fit this rib cage, so their fit is approximate.',
+    key: ['right-lung', 'left-lung', 'trachea', 'bronchial-tree', 'larynx', 'diaphragm'], refs: ['airway', 'lungs'],
+  },
+  {
+    id: 'digestive', name: 'Digestive system', short: 'Digestive', color: '#D79A6C',
+    summary: 'The alimentary canal and its accessory organs.',
+    overview: 'The alimentary canal runs from the mouth to the anus. It breaks food down, absorbs nutrients and water, and removes waste. The teeth, tongue, salivary glands, liver, gallbladder and pancreas assist it.',
+    relations: 'Nutrient-rich blood from the intestines passes to the liver through the hepatic portal vein.',
+    key: ['stomach', 'liver', 'small-intestine', 'large-intestine', 'pancreas', 'gallbladder'], refs: ['mouth', 'stomach', 'bowel', 'accessory'],
+  },
+  {
+    id: 'urinary', name: 'Urinary system', short: 'Urinary', color: '#C98A4B',
+    summary: 'The kidneys, ureters, bladder and urethra.',
+    overview: 'The kidneys filter blood, and adjust the volume and composition of body fluids. Urine drains through the ureters to the bladder, which stores it until it leaves through the urethra.',
+    relations: 'The kidneys help to regulate blood pressure and release erythropoietin, which stimulates red blood cell production.',
+    key: ['kidney', 'ureter', 'urinary bladder', 'urethra'], refs: ['urineTransport', 'kidney'],
+  },
+  {
+    id: 'reproductive', name: 'Reproductive system', short: 'Reproductive', color: '#B79AE0',
+    summary: 'The organs that produce gametes and sex hormones.',
+    overview: 'The reproductive organs produce gametes, which are sperm or ova, and sex hormones. In the female body they also support pregnancy.',
+    relations: 'The testes and ovaries are also endocrine glands, regulated by the hypothalamus and pituitary.',
+    missing: 'The dataset is an adult male body, so only the male organs are modeled. The ovaries and uterus have written entries without a model.',
+    key: ['testis', 'prostate', 'seminal vesicle', 'uterus', 'ovary'], refs: ['maleRepro', 'femaleRepro'],
+  },
+  {
+    id: 'endocrine', name: 'Endocrine system', short: 'Endocrine', color: '#E0A93E',
+    summary: 'Glands that release hormones into the blood.',
+    overview: 'Endocrine glands release hormones into the blood, which carries them to target cells. They regulate growth, metabolism, reproduction and the response to stress, generally more slowly and for longer than nerve signals do.',
+    relations: 'The hypothalamus controls much of the system through the pituitary gland.',
+    missing: 'The thyroid and parathyroid glands are not modeled in the dataset. The thyroid has a written entry without a model.',
+    key: ['pituitary gland', 'adrenal gland', 'pancreas', 'thyroid', 'pineal body', 'hypothalamus'], refs: ['pituitary', 'thyroid', 'adrenal', 'endoPancreas'],
+  },
+  {
+    id: 'lymphatic', name: 'Lymphatic system', short: 'Lymphatic', color: '#8FBF8A',
+    summary: 'Vessels and organs that return fluid to the blood.',
+    overview: 'Lymphatic vessels collect excess fluid from the tissues and return it to the blood. They also carry fats absorbed in the small intestine. On the way, lymph is filtered through lymph nodes.',
+    relations: 'Lymph drains into the large veins at the base of the neck.',
+    missing: 'Only the spleen and thymus are modeled. Lymph nodes and lymphatic vessels are not in the dataset.',
+    key: ['spleen', 'thymus', 'lymph-nodes'], refs: ['lymph'],
+  },
+  {
+    id: 'integumentary', name: 'Integumentary system', short: 'Integumentary', color: '#D9B08C',
+    summary: 'The skin and its hair, nails and glands.',
+    overview: 'The skin covers the body and has two layers, the epidermis and the dermis. Beneath them lies the subcutaneous tissue, or hypodermis. The skin protects against injury and infection, limits water loss, helps to control temperature and carries sensory receptors.',
+    relations: 'Skin exposed to sunlight makes a precursor of vitamin D, which the body needs to absorb calcium for bone.',
+    key: ['skin'], refs: ['skin'],
+  },
+  {
+    id: 'immune', name: 'Immune system', short: 'Immune', color: '#7FC7C0',
+    summary: 'Cells and organs that defend against infection.',
+    overview: 'The immune system is a set of cells, proteins and organs that recognize and remove pathogens. Lymphocytes develop in the red bone marrow and the thymus, and meet antigens in places such as the spleen and lymph nodes.',
+    relations: 'It shares most of its organs with the lymphatic system, and the skin is its first barrier.',
+    missing: 'This is a functional system made mostly of cells. The model shows the organs it shares with other systems.',
+    key: ['thymus', 'spleen', 'skin', 'lymph-nodes'], refs: ['lymph'],
+  },
+];
+
+export const systemById = Object.fromEntries(SYSTEMS.map((s) => [s.id, s]));
+
+export const LAYERS = [
+  { id: 'skin', name: 'Skin', systems: ['integumentary'] },
+  { id: 'muscles', name: 'Muscles', systems: ['muscular'] },
+  { id: 'skeleton', name: 'Skeleton', systems: ['skeletal'] },
+  { id: 'organs', name: 'Internal organs', systems: ['respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic'] },
+  { id: 'vessels', name: 'Blood vessels', systems: ['cardiovascular'] },
+  { id: 'nerves', name: 'Nervous structures', systems: ['nervous'] },
+];
